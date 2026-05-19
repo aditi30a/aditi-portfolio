@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditi Pachori — Creative Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #F2A7C3;
+    --hot-pink: #E8478C;
+    --deep-pink: #C2185B;
+    --black: #0D0D0D;
+    --cream: #FAF5EE;
+    --soft-red: #D64045;
+    --blush: #FDDDE6;
+    --charcoal: #1A1A1A;
+    --muted: #8A7F7F;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--hot-pink); border-radius: 3px; }
+
+  /* ── CURSOR ── */
+  body { cursor: none; }
+  .cursor {
+    width: 14px; height: 14px;
+    background: var(--hot-pink);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s ease, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--hot-pink);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+    opacity: 0.6;
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--black);
+    color: var(--pink);
+    padding: 10px 0;
+    overflow: hidden;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .ticker-inner {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker 22s linear infinite;
+  }
+  .ticker-inner span { padding: 0 60px; }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { min-height: 100vh; position: relative; overflow: hidden; }
+
+  /* ══════════════════════════════════════
+     PAGE 1 — HERO
+  ══════════════════════════════════════ */
+  #hero {
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(242,167,195,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(242,167,195,0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .hero-noise {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.5; pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    padding: 60px 60px 40px;
+  }
+
+  .hero-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .hero-topbar .dot { color: var(--hot-pink); margin: 0 8px; }
+
+  .hero-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0px;
+    padding: 40px 0 20px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--hot-pink);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--hot-pink);
+    display: inline-block;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(72px, 11vw, 148px);
+    font-weight: 900;
+    line-height: 0.88;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+  }
+  .hero-name .stroke {
+    -webkit-text-stroke: 2px var(--pink);
+    color: transparent;
+  }
+
+  .hero-tagline-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 28px;
+  }
+
+  .hero-roles {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--pink);
+    letter-spacing: 0.06em;
+  }
+  .hero-roles .sep { color: var(--soft-red); margin: 0 8px; }
+
+  .hero-pill {
+    background: var(--hot-pink);
+    color: var(--black);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 100px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .hero-statement {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3.5vw, 42px);
+    font-style: italic;
+    color: var(--cream);
+    margin-top: 36px;
+    max-width: 640px;
+    line-height: 1.2;
+  }
+  .hero-statement em {
+    color: var(--hot-pink);
+    font-style: normal;
+  }
+
+  /* floating side texts */
+  .hero-floats {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: flex-end;
+  }
+  .hero-float-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    writing-mode: horizontal-tb;
+    border: 1px solid rgba(242,167,195,0.2);
+    padding: 6px 14px;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+    white-space: nowrap;
+  }
+
+  /* decorative star */
+  .hero-star {
+    position: absolute;
+    color: var(--hot-pink);
+    font-size: 80px;
+    opacity: 0.15;
+    line-height: 1;
+    pointer-events: none;
+    animation: spin 20s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero-star.s1 { bottom: 20%; left: 8%; font-size: 120px; }
+  .hero-star.s2 { top: 15%; right: 20%; font-size: 60px; animation-duration: 14s; opacity: 0.1; }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .hero-bottom-cta {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--pink);
+    font-style: italic;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .scroll-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+  }
+  .scroll-line .line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--hot-pink), transparent);
+    animation: lineGrow 1.5s ease infinite alternate;
+  }
+  @keyframes lineGrow {
+    from { height: 30px; }
+    to { height: 60px; }
+  }
+
+  /* ══════════════════════════════════════
+     PAGE 2 — ABOUT ME
+  ══════════════════════════════════════ */
+  #about {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+  }
+
+  .about-left {
+    background: var(--black);
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-left::before {
+    content: 'ME';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 260px;
+    font-weight: 900;
+    color: rgba(242,167,195,0.05);
+    right: -20px;
+    bottom: -30px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .section-label .bar {
+    width: 28px; height: 2px;
+    background: var(--hot-pink);
+    display: inline-block;
+  }
+
+  .about-left .section-label { color: var(--hot-pink); }
+
+  .about-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 7vw, 92px);
+    font-weight: 900;
+    line-height: 0.9;
+    color: var(--cream);
+    margin-bottom: 32px;
+  }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .about-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    padding: 7px 16px;
+    border-radius: 100px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .about-tag.outline { border: 1px solid var(--pink); color: var(--pink); }
+  .about-tag.fill { background: var(--hot-pink); color: var(--black); font-weight: 700; }
+
+  .about-right {
+    padding: 80px 60px 80px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    background: var(--cream);
+  }
+
+  .about-right .section-label { color: var(--muted); }
+
+  .about-text {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--charcoal);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .about-text strong { font-weight: 600; color: var(--black); }
+  .about-text .highlight { color: var(--deep-pink); font-weight: 600; }
+
+  .about-big-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--hot-pink);
+    line-height: 1;
+    margin: 24px 0 4px;
+  }
+  .about-big-number span {
+    font-size: 16px;
+    font-family: 'Space Mono', monospace;
+    color: var(--muted);
+    font-weight: 400;
+    display: block;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  .about-screentime {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--soft-red);
+    margin-top: 20px;
+    border-left: 3px solid var(--hot-pink);
+    padding-left: 20px;
+  }
+
+  /* deco shape */
+  .deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* ══════════════════════════════════════
+     PAGE 3 — EDUCATION
+  ══════════════════════════════════════ */
+  #education {
+    background: var(--blush);
+    min-height: 60vh;
+    padding: 100px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #education::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 400px; height: 400px;
+    background: var(--pink);
+    border-radius: 50%;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
+  .edu-inner {
+    max-width: 900px;
+    position: relative; z-index: 1;
+  }
+
+  .edu-card {
+    background: var(--black);
+    color: var(--cream);
+    padding: 48px 56px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .edu-card::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: linear-gradient(to bottom, var(--hot-pink), var(--soft-red));
+  }
+
+  .edu-uni {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--hot-pink);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .edu-years {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .edu-side-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--pink);
+    text-align: right;
+    border: 1px solid rgba(242,167,195,0.3);
+    padding: 12px 20px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .edu-note {
+    margin-top: 24px;
+    font-size: 15px;
+    color: var(--charcoal);
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 500px;
+  }
+
+  /* ══════════════════════════════════════
+     PAGE 4 — WHAT I DO
+  ══════════════════════════════════════ */
+  #whatido {
+    background: var(--black);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #whatido .section-label { color: var(--hot-pink); }
+  #whatido .section-label .bar { background: var(--hot-pink); }
+
+  .whatido-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 110px);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 0.88;
+    margin-bottom: 60px;
+  }
+  .whatido-heading .stroke {
+    -webkit-text-stroke: 2px var(--pink);
+    color: transparent;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .skill-cell {
+    border: 1px solid rgba(242,167,195,0.1);
+    padding: 36px 32px;
+    position: relative;
+    transition: background 0.25s;
+    cursor: default;
+  }
+  .skill-cell:hover { background: rgba(242,167,195,0.05); }
+  .skill-cell:hover .skill-num { color: var(--hot-pink); }
+
+  .skill-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: rgba(242,167,195,0.3);
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+    transition: color 0.25s;
+  }
+
+  .skill-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .skill-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .skill-arrow {
+    position: absolute;
+    bottom: 24px; right: 24px;
+    color: var(--hot-pink);
+    font-size: 18px;
+    opacity: 0;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  .skill-cell:hover .skill-arrow { opacity: 1; transform: translate(3px, -3px); }
+
+  /* bg text */
+  .whatido-bg-text {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 280px;
+    font-weight: 900;
+    color: rgba(242,167,195,0.03);
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  /* ══════════════════════════════════════
+     PAGE 5 — MY WORK
+  ══════════════════════════════════════ */
+  #mywork {
+    background: var(--cream);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .work-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .work-left .section-label { color: var(--muted); }
+  .work-left .section-label .bar { background: var(--hot-pink); }
+
+  .work-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 900;
+    line-height: 0.9;
+    margin-bottom: 32px;
+    color: var(--black);
+  }
+  .work-heading .pink { color: var(--hot-pink); }
+
+  .work-body {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--charcoal);
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+
+  .work-experiment-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .work-exp-item {
+    background: var(--black);
+    color: var(--pink);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 8px 18px;
+    border-radius: 100px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .work-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 80px;
+  }
+
+  .work-quote-card {
+    border: 1px solid rgba(13,13,13,0.15);
+    padding: 24px 28px;
+    border-radius: 4px;
+    position: relative;
+  }
+  .work-quote-card:nth-child(odd) {
+    background: var(--black);
+    color: var(--cream);
+    margin-left: -20px;
+  }
+  .work-quote-card:nth-child(even) {
+    background: var(--hot-pink);
+    color: var(--black);
+    margin-left: 20px;
+  }
+  .work-quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .work-quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    line-height: 0.5;
+    opacity: 0.3;
+    margin-bottom: 8px;
+  }
+
+  /* ══════════════════════════════════════
+     PAGE 6 — EXPERIENCE
+  ══════════════════════════════════════ */
+  #experience {
+    background: var(--black);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #experience .section-label { color: var(--hot-pink); }
+  #experience .section-label .bar { background: var(--hot-pink); }
+
+  .exp-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 100px);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 0.88;
+    margin-bottom: 70px;
+  }
+  .exp-heading .stroke {
+    -webkit-text-stroke: 2px var(--hot-pink);
+    color: transparent;
+  }
+
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+
+  .exp-card {
+    border: 1px solid rgba(242,167,195,0.12);
+    padding: 48px 44px;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .exp-card:hover { border-color: rgba(232,71,140,0.4); }
+  .exp-card:nth-child(3) { grid-column: 1 / -1; }
+
+  .exp-company {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .exp-period {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--hot-pink);
+    letter-spacing: 0.15em;
+    margin-bottom: 24px;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .exp-bullets li {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    padding-left: 18px;
+    position: relative;
+    font-weight: 300;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--hot-pink);
+    font-size: 12px;
+  }
+
+  .exp-aside {
+    margin-top: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--pink);
+    opacity: 0.8;
+    border-top: 1px solid rgba(242,167,195,0.15);
+    padding-top: 16px;
+  }
+
+  .exp-card-number {
+    position: absolute;
+    top: 28px; right: 32px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: rgba(242,167,195,0.2);
+    letter-spacing: 0.1em;
+  }
+
+  /* bg deco */
+  .exp-bg-star {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 280px;
+    color: rgba(242,167,195,0.04);
+    pointer-events: none;
+    animation: spin 40s linear infinite;
+  }
+
+  /* ══════════════════════════════════════
+     PAGE 7 — WHY ME
+  ══════════════════════════════════════ */
+  #whyme {
+    background: var(--hot-pink);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #whyme::before {
+    content: '';
+    position: absolute;
+    left: -100px; bottom: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: var(--deep-pink);
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  #whyme .section-label { color: rgba(0,0,0,0.6); }
+  #whyme .section-label .bar { background: var(--black); }
+
+  .whyme-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(64px, 10vw, 130px);
+    font-weight: 900;
+    line-height: 0.85;
+    color: var(--black);
+    margin-bottom: 50px;
+  }
+
+  .whyme-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+    position: relative; z-index: 1;
+  }
+
+  .whyme-body {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--black);
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+
+  .whyme-focus-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .whyme-focus-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 15px;
+    color: var(--black);
+    font-weight: 400;
+  }
+  .whyme-focus-item .star-icon {
+    color: var(--black);
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .whyme-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 40px;
+  }
+
+  .whyme-big-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3vw, 36px);
+    font-style: italic;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.25;
+    border-left: 4px solid var(--black);
+    padding-left: 28px;
+  }
+
+  .whyme-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .whyme-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    padding: 7px 16px;
+    border: 1px solid rgba(0,0,0,0.3);
+    border-radius: 100px;
+    color: var(--black);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ══════════════════════════════════════
+     PAGE 8 — BRAIN
+  ══════════════════════════════════════ */
+  #brain {
+    background: var(--cream);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #brain .section-label { color: var(--muted); }
+  #brain .section-label .bar { background: var(--hot-pink); }
+
+  .brain-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 72px);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--black);
+    margin-bottom: 60px;
+    max-width: 700px;
+  }
+
+  .brain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .brain-card {
+    padding: 44px 40px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .brain-card:nth-child(1) { background: var(--black); color: var(--cream); }
+  .brain-card:nth-child(2) { background: var(--blush); color: var(--black); }
+  .brain-card:nth-child(3) { background: var(--hot-pink); color: var(--black); }
+  .brain-card:nth-child(4) { background: var(--charcoal); color: var(--cream); }
+
+  .brain-card-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .brain-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.1;
+  }
+
+  .brain-card-body {
+    font-size: 14px;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 18px;
+    opacity: 0.85;
+  }
+
+  .brain-card-aside {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    opacity: 0.6;
+    text-transform: uppercase;
+    border-top: 1px solid currentColor;
+    padding-top: 14px;
+    margin-top: auto;
+  }
+
+  /* ══════════════════════════════════════
+     PAGE 9 — RESULTS
+  ══════════════════════════════════════ */
+  #results {
+    background: var(--black);
+    padding: 100px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .results-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(232,71,140,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  #results .section-label {
+    color: var(--hot-pink);
+    justify-content: center;
+  }
+  #results .section-label .bar { background: var(--hot-pink); }
+
+  .results-inner { position: relative; z-index: 1; }
+
+  .results-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 110px);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 0.9;
+    margin: 32px 0;
+  }
+
+  .results-stats {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: 60px 0;
+    flex-wrap: wrap;
+  }
+
+  .result-stat {
+    padding: 40px 60px;
+    border-right: 1px solid rgba(242,167,195,0.15);
+    text-align: center;
+  }
+  .result-stat:last-child { border-right: none; }
+
+  .result-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 900;
+    color: var(--hot-pink);
+    line-height: 1;
+    display: block;
+  }
+
+  .result-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 10px;
+  }
+
+  .results-note {
+    max-width: 560px;
+    margin: 0 auto;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ══════════════════════════════════════
+     PAGE 10 — CONTACT
+  ══════════════════════════════════════ */
+  #contact {
+    background: var(--cream);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #contact::before {
+    content: '';
+    position: absolute;
+    right: -120px; top: -120px;
+    width: 560px; height: 560px;
+    border-radius: 50%;
+    background: var(--pink);
+    opacity: 0.18;
+    pointer-events: none;
+  }
+
+  .contact-inner { position: relative; z-index: 1; }
+
+  .contact-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5.5vw, 82px);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--black);
+    margin-bottom: 56px;
+    max-width: 800px;
+  }
+  .contact-heading .pink { color: var(--hot-pink); }
+  .contact-heading .italic { font-style: italic; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 28px; }
+
+  .contact-line {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-bottom: 1px solid rgba(13,13,13,0.1);
+    padding-bottom: 22px;
+  }
+  .contact-line-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .contact-line-value {
+    font-size: 18px;
+    color: var(--black);
+    font-weight: 400;
+  }
+  .contact-line-value a {
+    color: var(--black);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-line-value a:hover { color: var(--hot-pink); }
+
+  .contact-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .contact-name-big {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 900;
+    line-height: 0.88;
+    color: var(--black);
+  }
+  .contact-name-big .stroke-text {
+    -webkit-text-stroke: 2px var(--black);
+    color: transparent;
+    display: block;
+  }
+
+  .contact-roles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .contact-role {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .contact-role::before {
+    content: '';
+    width: 20px; height: 1px;
+    background: var(--hot-pink);
+  }
+
+  .contact-ending {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--soft-red);
+    margin-top: 40px;
+    padding: 20px 0;
+    border-top: 1px solid rgba(214,64,69,0.2);
+  }
+
+  .contact-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 18px 36px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.25s;
+    margin-top: 16px;
+    width: fit-content;
+  }
+  .contact-cta-btn:hover { background: var(--hot-pink); color: var(--black); }
+  .contact-cta-btn .arrow { font-size: 16px; }
+
+  /* ══════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════ */
+  footer {
+    background: var(--black);
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  footer .pink { color: var(--hot-pink); }
+
+  /* ══════════════════════════════════════
+     ANIMATIONS
+  ══════════════════════════════════════ */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-in:nth-child(2) { transition-delay: 0.1s; }
+  .fade-in:nth-child(3) { transition-delay: 0.2s; }
+  .fade-in:nth-child(4) { transition-delay: 0.3s; }
+  .fade-in:nth-child(5) { transition-delay: 0.4s; }
+
+  /* responsive basics */
+  @media (max-width: 900px) {
+    #about { grid-template-columns: 1fr; }
+    .about-left, .about-right { padding: 60px 32px; min-height: auto; }
+    .work-inner, .whyme-inner, .brain-grid, .contact-grid, .exp-grid, .skills-grid { grid-template-columns: 1fr; }
+    .hero-inner { padding: 40px 28px 32px; }
+    .hero-floats { display: none; }
+    section { padding-left: 0; padding-right: 0; }
+    #education, #whatido, #mywork, #experience, #whyme, #brain, #results, #contact { padding: 64px 28px; }
+    .exp-card:nth-child(3) { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Ticker -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner">
+    <span>ADITI PACHORI</span>
+    <span>✦</span>
+    <span>CREATIVE STRATEGIST</span>
+    <span>✦</span>
+    <span>SOCIAL MEDIA MANAGER</span>
+    <span>✦</span>
+    <span>28.7M+ VIEWS</span>
+    <span>✦</span>
+    <span>CONTENT CREATOR</span>
+    <span>✦</span>
+    <span>HOOK WRITER</span>
+    <span>✦</span>
+    <span>CHRONICALLY ONLINE BUT PRODUCTIVE</span>
+    <span>✦</span>
+    <span>TREND RESEARCHER</span>
+    <span>✦</span>
+    <span>ADITI PACHORI</span>
+    <span>✦</span>
+    <span>CREATIVE STRATEGIST</span>
+    <span>✦</span>
+    <span>SOCIAL MEDIA MANAGER</span>
+    <span>✦</span>
+    <span>28.7M+ VIEWS</span>
+    <span>✦</span>
+    <span>CONTENT CREATOR</span>
+    <span>✦</span>
+    <span>HOOK WRITER</span>
+    <span>✦</span>
+    <span>CHRONICALLY ONLINE BUT PRODUCTIVE</span>
+    <span>✦</span>
+    <span>TREND RESEARCHER</span>
+    <span>✦</span>
+  </div>
+</div>
+
+<!-- ══ PAGE 1 — HERO ══ -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-star s1">✦</div>
+  <div class="hero-star s2">★</div>
+
+  <div class="hero-inner">
+    <div class="hero-topbar">
+      <div>
+        <span>Portfolio</span><span class="dot">•</span>
+        <span>2025</span><span class="dot">•</span>
+        <span>Creative Strategist</span>
+      </div>
+      <div>Indore — Open to Relocate</div>
+    </div>
+
+    <div class="hero-center">
+      <div class="hero-eyebrow">Currently analyzing hooks</div>
+      <div class="hero-name">
+        ADITI<br>
+        <span class="stroke">PACHORI</span>
+      </div>
+      <div class="hero-tagline-row">
+        <div class="hero-roles">
+          Creative Strategist<span class="sep">•</span>Social Media Manager<span class="sep">•</span>Content Creator
+        </div>
+        <div class="hero-pill">Professionally Online</div>
+      </div>
+      <div class="hero-statement">
+        Turning <em>doom scrolling</em><br>into content strategy.
+      </div>
+    </div>
+
+    <div class="hero-floats">
+      <div class="hero-float-tag">professionally online</div>
+      <div class="hero-float-tag">currently analyzing hooks</div>
+      <div class="hero-float-tag">screen time but make it productive</div>
+      <div class="hero-float-tag">probably stalking trends right now</div>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="scroll-line">
+        <div class="line"></div>
+        <span style="font-size:9px;letter-spacing:0.15em;">SCROLL</span>
+      </div>
+      <div class="hero-bottom-cta">Making content people actually want to watch.</div>
+      <div>aditipachori83@gmail.com</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 2 — ABOUT ══ -->
+<section id="about">
+  <div class="about-left">
+    <div class="section-label fade-in">
+      <span class="bar"></span>
+      <span>About Me</span>
+    </div>
+    <div class="about-heading fade-in">
+      ABOUT<br>ME.
+    </div>
+    <div class="about-big-number fade-in">
+      28.7M+
+      <span>Views Generated</span>
+    </div>
+    <div class="about-tags fade-in">
+      <span class="about-tag outline">3+ Years</span>
+      <span class="about-tag fill">Content Creator</span>
+      <span class="about-tag outline">B.Tech CS&IT</span>
+      <span class="about-tag fill">Freelancer</span>
+    </div>
+  </div>
+
+  <div class="about-right">
+    <div class="section-label fade-in">
+      <span class="bar"></span>
+      <span>The Story</span>
+    </div>
+    <p class="about-text fade-in">
+      Hi, I'm Aditi — a <strong>creative strategist</strong>, content creator, and someone who genuinely cannot scroll Instagram normally anymore.
+    </p>
+    <p class="about-text fade-in">
+      I've spent <strong class="highlight">3+ years</strong> understanding why people stop scrolling, what makes content perform, and how internet culture shapes audience behavior.
+    </p>
+    <p class="about-text fade-in">
+      While pursuing B.Tech in Computer Science & IT, I started freelancing in social media management — balancing shoots, editing, strategy, clients, assignments, and deadlines <em>all at the same time</em>.
+    </p>
+    <p class="about-text fade-in">
+      I built my personal page through experimenting with hooks, storytelling, trends, relatability, and audience psychology, which helped me generate <strong class="highlight">28.7M+ views</strong> across my content.
+    </p>
+    <div class="about-screentime fade-in">
+      Basically… my screen time is research.
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 3 — EDUCATION ══ -->
+<section id="education">
+  <div class="edu-inner">
+    <div class="section-label fade-in" style="color:var(--muted);">
+      <span class="bar" style="background:var(--hot-pink);"></span>
+      <span>Education</span>
+    </div>
+    <div class="edu-card fade-in">
+      <div>
+        <div class="edu-uni">Symbiosis University of Applied Sciences</div>
+        <div class="edu-degree">B.Tech — Computer Science<br>& Information Technology</div>
+        <div class="edu-years" style="margin-top:12px;">2022 — 2026</div>
+      </div>
+      <div class="edu-side-text">Tech brain with<br>content addiction.</div>
+    </div>
+    <div class="edu-note fade-in">
+      Coming from a tech background helped me think <strong>analytically</strong> while working <strong>creatively</strong> — which honestly is a superpower in content strategy.
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 4 — WHAT I DO ══ -->
+<section id="whatido">
+  <div class="section-label fade-in">
+    <span class="bar"></span>
+    <span style="color:var(--muted);">Services</span>
+  </div>
+  <div class="whatido-heading fade-in">
+    WHAT<br>I <span class="stroke">DO.</span>
+  </div>
+  <div class="whatido-bg-text">DO</div>
+
+  <div class="skills-grid">
+    <div class="skill-cell fade-in">
+      <div class="skill-num">01</div>
+      <div class="skill-name">Content Strategy</div>
+      <div class="skill-desc">Creating content based on audience behavior instead of randomly posting and hoping for miracles.</div>
+      <div class="skill-arrow">↗</div>
+    </div>
+    <div class="skill-cell fade-in">
+      <div class="skill-num">02</div>
+      <div class="skill-name">Social Media Management</div>
+      <div class="skill-desc">Making brands feel relevant online — because cringe content is the only real failure.</div>
+      <div class="skill-arrow">↗</div>
+    </div>
+    <div class="skill-cell fade-in">
+      <div class="skill-num">03</div>
+      <div class="skill-name">Hook Writing</div>
+      <div class="skill-desc">Making people stop scrolling before their attention span disappears into the void.</div>
+      <div class="skill-arrow">↗</div>
+    </div>
+    <div class="skill-cell fade-in">
+      <div class="skill-num">04</div>
+      <div class="skill-name">Reels Strategy</div>
+      <div class="skill-desc">Trying to beat the Instagram algorithm daily. Sometimes winning, always learning.</div>
+      <div class="skill-arrow">↗</div>
+    </div>
+    <div class="skill-cell fade-in">
+      <div class="skill-num">05</div>
+      <div class="skill-name">Storytelling</div>
+      <div class="skill-desc">Because pretty visuals alone don't build connection. Story is the strategy.</div>
+      <div class="skill-arrow">↗</div>
+    </div>
+    <div class="skill-cell fade-in">
+      <div class="skill-num">06</div>
+      <div class="skill-name">Trend Research</div>
+      <div class="skill-desc">Chronically online but in a strategic way. Every scroll is market research.</div>
+      <div class="skill-arrow">↗</div>
+    </div>
+    <div class="skill-cell fade-in">
+      <div class="skill-num">07</div>
+      <div class="skill-name">Audience Analysis</div>
+      <div class="skill-desc">Understanding why audiences stay, skip, save, and share — then using that intel.</div>
+      <div class="skill-arrow">↗</div>
+    </div>
+    <div class="skill-cell fade-in">
+      <div class="skill-num">08</div>
+      <div class="skill-name">Scriptwriting</div>
+      <div class="skill-desc">Turning random thoughts into engaging short-form content that actually performs.</div>
+      <div class="skill-arrow">↗</div>
+    </div>
+    <div class="skill-cell fade-in">
+      <div class="skill-num">09</div>
+      <div class="skill-name">YouTube Content Ideas</div>
+      <div class="skill-desc">Helping long-form content feel less boring and more binge-worthy.</div>
+      <div class="skill-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 5 — MY WORK ══ -->
+<section id="mywork">
+  <div class="work-inner">
+    <div class="work-left">
+      <div class="section-label fade-in">
+        <span class="bar"></span>
+        <span>My Work</span>
+      </div>
+      <div class="work-heading fade-in">
+        MY<br><span class="pink">WORK</span>.
+      </div>
+      <p class="work-body fade-in">
+        I create short-form content focused on relatability, storytelling, humor, internet culture, and audience engagement.
+      </p>
+      <p class="work-body fade-in">
+        From ideation to scripting, shooting, editing, posting, and analyzing insights — I manage the <strong>complete content creation process</strong>.
+      </p>
+      <div class="work-body fade-in" style="font-weight:500;color:var(--black);margin-bottom:16px;">I constantly experiment with:</div>
+      <div class="work-experiment-list fade-in">
+        <span class="work-exp-item">hooks</span>
+        <span class="work-exp-item">storytelling</span>
+        <span class="work-exp-item">editing formats</span>
+        <span class="work-exp-item">viral trends</span>
+        <span class="work-exp-item">audience psychology</span>
+        <span class="work-exp-item">retention strategies</span>
+      </div>
+    </div>
+
+    <div class="work-right">
+      <div class="work-quote-card fade-in">
+        <div class="work-quote-mark">"</div>
+        <div class="work-quote-text">Can make 7 content ideas from one trending audio. Not a flex. Actually my daily routine.</div>
+      </div>
+      <div class="work-quote-card fade-in">
+        <div class="work-quote-mark">"</div>
+        <div class="work-quote-text">"This reel could've performed better" lives in my head rent free at 2am.</div>
+      </div>
+      <div class="work-quote-card fade-in">
+        <div class="work-quote-mark">"</div>
+        <div class="work-quote-text">Analyzing reels like a crime investigation since 2022. Cold case? More like cold open.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 6 — EXPERIENCE ══ -->
+<section id="experience">
+  <div class="exp-bg-star">✦</div>
+
+  <div class="section-label fade-in">
+    <span class="bar"></span>
+    <span style="color:var(--muted);">Experience</span>
+  </div>
+  <div class="exp-heading fade-in">
+    EXPERI<span class="stroke">ENCE.</span>
+  </div>
+
+  <div class="exp-grid">
+    <div class="exp-card fade-in">
+      <div class="exp-card-number">01 / 03</div>
+      <div class="exp-company">Social Wallet</div>
+      <ul class="exp-bullets">
+        <li>Worked on brand collaborations and content campaigns</li>
+        <li>Created trend-focused short-form content</li>
+        <li>Assisted in scripting and presenting videos</li>
+        <li>Used insights to improve content performance</li>
+      </ul>
+      <div class="exp-aside">Turning random ideas into scroll-stopping content.</div>
+    </div>
+
+    <div class="exp-card fade-in">
+      <div class="exp-card-number">02 / 03</div>
+      <div class="exp-company">Personal Instagram </div>
+      <ul class="exp-bullets">
+        <li>Built and grew personal content page from scratch</li>
+        <li>Generated 28.7M+ views across content</li>
+        <li>Experimented with hooks, storytelling, relatability, and trends</li>
+        <li>Managed complete content process: idea → script → shoot → edit → post → analyze</li>
+      </ul>
+      <div class="exp-aside">Instagram algorithm and I have a toxic relationship.</div>
+    </div>
+
+    <div class="exp-card fade-in">
+      <div class="exp-card-number">03 / 03</div>
+      <div class="exp-company">Freelance Social Media Management</div>
+      <ul class="exp-bullets">
+        <li>Managed content planning and strategy for brands</li>
+        <li>Worked on reels strategy, audience engagement, scripting, and editing</li>
+        <li>Helped brands improve their online presence through relatable content</li>
+      </ul>
+      <div class="exp-aside">Professional multitasker powered by deadlines and iced coffee.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 7 — WHY ME ══ -->
+<section id="whyme">
+  <div class="section-label fade-in">
+    <span class="bar"></span>
+    <span>The Case For Me</span>
+  </div>
+  <div class="whyme-heading fade-in">WHY<br>ME?</div>
+
+  <div class="whyme-inner">
+    <div class="whyme-left">
+      <p class="whyme-body fade-in">
+        My screen time might look bad, but honestly a lot of it goes into understanding why some content works and some just… doesn't.
+      </p>
+      <p class="whyme-body fade-in">
+        Coming from a tech background, I've always liked figuring things out — and content became the space where I could put my full effort and actually see results.
+      </p>
+      <div class="whyme-focus-list fade-in">
+        <div class="whyme-focus-item"><span class="star-icon">✦</span> Competitor brand analysis</div>
+        <div class="whyme-focus-item"><span class="star-icon">✦</span> Audience behavior patterns</div>
+        <div class="whyme-focus-item"><span class="star-icon">✦</span> Trend cycles & timing</div>
+        <div class="whyme-focus-item"><span class="star-icon">✦</span> Hook psychology</div>
+        <div class="whyme-focus-item"><span class="star-icon">✦</span> Engagement architecture</div>
+      </div>
+      <p class="whyme-body fade-in" style="margin-top:20px;">
+        I'm also a self content creator, so I understand content <em>practically</em> — not just theoretically. I've had the flops and the wins.
+      </p>
+    </div>
+
+    <div class="whyme-right">
+      <div class="whyme-big-quote fade-in">
+        "I don't just create content. I study why people care."
+      </div>
+      <div class="whyme-tags fade-in">
+        <span class="whyme-tag">consumes content like oxygen</span>
+        <span class="whyme-tag">professionally obsessed with retention</span>
+        <span class="whyme-tag">making brands less boring online</span>
+        <span class="whyme-tag">introvert but yapper on client calls</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 8 — BRAIN ══ -->
+<section id="brain">
+  <div class="section-label fade-in">
+    <span class="bar"></span>
+    <span>How My Brain Works</span>
+  </div>
+  <div class="brain-heading fade-in">
+    Why My Brain<br>Works for Content.
+  </div>
+
+  <div class="brain-grid">
+    <div class="brain-card fade-in">
+      <span class="brain-card-icon">📡</span>
+      <div class="brain-card-title">Trend & Strategy Brain</div>
+      <div class="brain-card-body">
+        Constantly studies trends, creators, hooks, and audience behavior to understand what actually works online. Turns random internet observations into strategic content ideas — automatically.
+      </div>
+      <div class="brain-card-aside">"Professionally stalking competitor content."</div>
+    </div>
+
+    <div class="brain-card fade-in">
+      <span class="brain-card-icon">✍️</span>
+      <div class="brain-card-title">Ideas & Storytelling</div>
+      <div class="brain-card-body">
+        Loves building fresh content concepts, relatable storytelling, and scroll-stopping hooks. Thinks visually, creatively, and emotionally instead of making repetitive boring content.
+      </div>
+      <div class="brain-card-aside">"Can turn one trending audio into 7 content ideas."</div>
+    </div>
+
+    <div class="brain-card fade-in">
+      <span class="brain-card-icon">📊</span>
+      <div class="brain-card-title">Performance & Analytics</div>
+      <div class="brain-card-body">
+        Obsessed with retention, pacing, engagement, and understanding why people stay or scroll away. Uses insights and audience behavior to improve content performance constantly.
+      </div>
+      <div class="brain-card-aside">"Analyzing reels like a crime investigation."</div>
+    </div>
+
+    <div class="brain-card fade-in">
+      <span class="brain-card-icon">🤖</span>
+      <div class="brain-card-title">AI & Creative Thinking</div>
+      <div class="brain-card-body">
+        Uses AI tools for research, speed, and workflow optimization. But uses actual creative thinking, storytelling, and strategy instead of depending completely on AI output.
+      </div>
+      <div class="brain-card-aside">"AI is my assistant, not my personality."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 9 — RESULTS ══ -->
+<section id="results">
+  <div class="results-bg"></div>
+  <div class="results-inner">
+    <div class="section-label fade-in" style="justify-content:center;">
+      <span class="bar"></span>
+      <span style="color:var(--muted);">Results</span>
+    </div>
+    <div class="results-heading fade-in">RESULTS<br>THAT HIT.</div>
+
+    <div class="results-stats">
+      <div class="result-stat fade-in">
+        <span class="result-number">28.7M+</span>
+        <span class="result-label">Views Generated</span>
+      </div>
+      <div class="result-stat fade-in">
+        <span class="result-number">3+</span>
+        <span class="result-label">Years in Content</span>
+      </div>
+      <div class="result-stat fade-in">
+        <span class="result-number">1000+</span>
+        <span class="result-label">Hours of "Research"</span>
+      </div>
+    </div>
+
+    <div class="results-note fade-in">
+      Built through experimentation, audience understanding, consistency, curiosity, and being <em style="color:var(--pink);">way too obsessed</em> with content performance.
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 10 — CONTACT ══ -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-heading fade-in">
+      Let's Create<br><span class="pink italic">Something</span><br>People Actually<br>Want to Watch.
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-line fade-in">
+          <span class="contact-line-label">Phone</span>
+          <span class="contact-line-value"><a href="tel:8450088927">+91 8450088927</a></span>
+        </div>
+        <div class="contact-line fade-in">
+          <span class="contact-line-label">Email</span>
+          <span class="contact-line-value"><a href="mailto:aditipachori83@gmail.com">aditipachori83@gmail.com</a></span>
+        </div>
+        <div class="contact-line fade-in">
+          <span class="contact-line-label">Location</span>
+          <span class="contact-line-value">Indore — Open to Relocate</span>
+        </div>
+        <div class="fade-in">
+          <a href="mailto:aditipachori83@gmail.com" class="contact-cta-btn">
+            Say Hello <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <div class="fade-in">
+          <div class="contact-name-big">
+            ADITI<br>
+            <span class="stroke-text">PACHORI</span>
+          </div>
+          <div class="contact-roles-list">
+            <span class="contact-role">Creative Strategist</span>
+            <span class="contact-role">Social Media Manager</span>
+            <span class="contact-role">Content Creator</span>
+          </div>
+        </div>
+        <div class="contact-ending fade-in">
+          Thanks for stalking my portfolio. ✦
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 Aditi Pachori</div>
+  <div>Made with <span class="pink">♥</span> & way too much screen time</div>
+  <div>Creative Strategist <span class="pink">✦</span> Content Creator</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .skill-cell').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(2.2)';
+      ring.style.transform = 'translate(-50%, -50%) scale(1.5)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+      ring.style.transform = 'translate(-50%, -50%) scale(1)';
+    });
+  });
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Ticker duplication for seamless loop
+  const ticker = document.getElementById('tickerInner');
+  ticker.innerHTML += ticker.innerHTML;
+</script>
+</body>
+</html>
